@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Salarial Honduras 2026</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+
+        /* BANDERA OFICIAL TURQUESA */
+        .bandera-honduras {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .franja-azul {
+            background-color: #0073CF; /* Azul Turquesa Oficial */
+            height: 33.33%;
+        }
+        .franja-blanca {
+            background-color: #ffffff;
+            height: 33.33%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Disposición exacta de las 5 estrellas */
+        .estrellas-container {
+            position: relative;
+            width: 80px;
+            height: 40px;
+        }
+        .estrella {
+            color: #0073CF;
+            font-size: 24px;
+            position: absolute;
+        }
+        .e1 { top: -10px; left: 0; }    /* Arriba Izquierda */
+        .e2 { top: -10px; right: 0; }   /* Arriba Derecha */
+        .e3 { top: 10px; left: 30px; }  /* Centro */
+        .e4 { bottom: -10px; left: 0; } /* Abajo Izquierda */
+        .e5 { bottom: -10px; right: 0; }/* Abajo Derecha */
+
+        .content { padding: 25px; text-align: center; }
+        h2 { color: #003e67; margin-bottom: 5px; }
+        .sub { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+
+        .input-group { text-align: left; margin-bottom: 15px; }
+        label { font-weight: bold; color: #333; display: block; margin-bottom: 5px; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #0073CF;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #0073CF;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background-color: #00569e; }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #eef9ff;
+            border-radius: 10px;
+            display: none;
+            text-align: left;
+            border: 1px solid #0073CF;
+        }
+        .res-line { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .bold { font-weight: bold; color: #003e67; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Bandera Grande con Estrellas en posición correcta -->
+    <div class="bandera-honduras">
+        <div class="franja-azul"></div>
+        <div class="franja-blanca">
+            <div class="estrellas-container">
+                <span class="estrella e1">★</span>
+                <span class="estrella e2">★</span>
+                <span class="estrella e3">★</span>
+                <span class="estrella e4">★</span>
+                <span class="estrella e5">★</span>
+            </div>
+        </div>
+        <div class="franja-azul"></div>
+    </div>
+
+    <div class="content">
+        <h2>Calculadora 2026</h2>
+        <p class="sub">Ajuste según tamaño de empresa y ley vigente</p>
+        
+        <div class="input-group">
+            <label>Tipo de Empresa:</label>
+            <select id="tipo">
+                <option value="4.98">Micro (1-10 empleados) - 4.98%</option>
+                <option value="5.5">Pequeña (11-50 empleados) - 5.5%</option>
+                <option value="6.5">Mediana (51-150 empleados) - 6.5%</option>
+                <option value="7.5">Grande (151+ empleados) - 7.5%</option>
+                <option value="8.0">Maquila - 8.0%</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Salario Mensual Actual (Lps):</label>
+            <input type="number" id="salario" placeholder="Ej: 15000">
+        </div>
+
+        <button onclick="calcular()">CALCULAR SALARIO NUEVO</button>
+
+        <div id="resultado" class="result-box">
+            <div class="res-line"><span>Monto del Aumento:</span> <span id="mAumento" class="bold"></span></div>
+            <div class="res-line"><span>Nuevo Salario Total:</span> <span id="mTotal" class="bold"></span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calcular() {
+        const s = parseFloat(document.getElementById('salario').value);
+        const p = parseFloat(document.getElementById('tipo').value);
+
+        if (!s || s <= 0) {
+            alert("Ingresa un salario válido");
+            return;
+        }
+
+        const aumento = s * (p / 100);
+        const total = s + aumento;
+
+        document.getElementById('mAumento').innerText = "L " + aumento.toLocaleString('es-HN', {minimumFractionDigits: 2});
+        document.getElementById('mTotal').innerText = "L " + total.toLocaleString('es-HN', {minimumFractionDigits: 2});
+        document.getElementById('resultado').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
